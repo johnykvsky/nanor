@@ -1,0 +1,38 @@
+[package]
+name = "nanorust"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.88"
+description = "Simple text editor for the terminal"
+license = "MIT"
+
+[dependencies]
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+# Owner and extended attributes when saving, and which key is Backspace.
+rustix = { version = "1.1", default-features = false, features = ["std", "fs", "process", "termios"] }
+serde = { version = "1", features = ["derive"] }
+# Rescues the text when the terminal is closed.
+signal-hook = { version = "0.4", default-features = false, features = ["iterator"] }
+toml = { version = "1", default-features = false, features = ["parse", "serde", "std"] }
+# What looks like one character. ratatui uses the same two crates.
+unicode-segmentation = "1"
+unicode-width = { version = "0.2", default-features = false }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+dbg_macro = "warn"
+allow_attributes_without_reason = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
