@@ -49,8 +49,17 @@ nanorust +12:5 notes.txt     # line 12, character 5. Also: notes.txt:12:5
 command | nanorust -         # text from another program
 ```
 
-As the editor of git and other programs: `export EDITOR=nanorust`. In
-[midrust](https://github.com/johnykvsky/midrust): `editor = "nanorust"`.
+As the editor of git and other programs: `export EDITOR=nanorust`.
+
+## Companion app
+
+[midrust](https://github.com/johnykvsky/midrust) is a simple single-panel file manager for the
+terminal, with the same colour themes and the same kind of settings file. Each works without the
+other. To edit files with nanorust on F4 there, set this in `~/.config/midrust/config.toml`:
+
+```toml
+editor = "nanorust"
+```
 
 ## Keys
 
