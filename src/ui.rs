@@ -36,7 +36,7 @@ pub const HELP: &[(&str, &str)] = &[
 
 const HINTS: &str = " Ctrl+S Save  Ctrl+Q Quit  Ctrl+F Find  Ctrl+Z Undo  F1 Help";
 
-const VERSION: &str = concat!("nanorust ", env!("CARGO_PKG_VERSION"));
+const VERSION: &str = concat!("nanor ", env!("CARGO_PKG_VERSION"));
 
 /// The version is at the right, if there is room for it.
 fn hints(width: usize) -> String {

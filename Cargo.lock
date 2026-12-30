@@ -367,8 +367,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "nanorust"
-version = "0.0.1"
+name = "nanor"
+version = "0.0.2"
 dependencies = [
  "ratatui",
  "rustix",

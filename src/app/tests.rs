@@ -395,7 +395,7 @@ fn draws_text_numbers_and_signs() {
 
 #[test]
 fn shows_the_version_if_there_is_room() {
-    let version = concat!("nanorust ", env!("CARGO_PKG_VERSION"));
+    let version = concat!("nanor ", env!("CARGO_PKG_VERSION"));
     let mut app = app("");
     let wide = screen(&mut app, 80, 5);
     assert!(wide[4].ends_with(version) && wide[4].contains("F1 Help"));

@@ -1,4 +1,4 @@
-//! nanorust: a simple text editor for the terminal.
+//! nanor: a simple text editor for the terminal.
 
 mod app;
 mod clipboard;
@@ -38,8 +38,8 @@ use config::Config;
 use file::Opened;
 
 const USAGE: &str = "\
-Usage: nanorust [+LINE[:COLUMN]] [FILE]
-       command | nanorust -
+Usage: nanor [+LINE[:COLUMN]] [FILE]
+       command | nanor -
 
   +12, +12:5, FILE:12   start at this line and column
   -                     read the text from another program
@@ -57,7 +57,7 @@ fn lock(app: &Shared) -> MutexGuard<'_, App> {
 
 /// Unlike `eprintln!`, does not panic when the terminal is gone.
 fn complain(text: &str) {
-    let _ = writeln!(io::stderr(), "nanorust: {text}");
+    let _ = writeln!(io::stderr(), "nanor: {text}");
 }
 
 fn main() -> ExitCode {
@@ -74,8 +74,9 @@ fn main() -> ExitCode {
             writeln!(io::stdout(), "{USAGE}{}", settings.unwrap_or_default())
                 .map_err(|e| e.to_string())
         }
-        Arguments::Version => writeln!(io::stdout(), "nanorust {}", env!("CARGO_PKG_VERSION"))
-            .map_err(|e| e.to_string()),
+        Arguments::Version => {
+            writeln!(io::stdout(), "nanor {}", env!("CARGO_PKG_VERSION")).map_err(|e| e.to_string())
+        }
         Arguments::Edit { source, place } => start(source, place),
     };
     match result {
@@ -249,7 +250,7 @@ fn run(app: &Shared) -> Result<(), String> {
     let problem = match result {
         Ok(Ok(())) => None,
         Ok(Err(e)) => Some(format!("the terminal failed: {e}")),
-        Err(_) => Some("sorry, this is a mistake in nanorust".to_owned()),
+        Err(_) => Some("sorry, this is a mistake in nanor".to_owned()),
     };
     // Not after a normal quit, where the answer may have been not to save.
     let report = problem.as_ref().and_then(|_| rescue(app));
@@ -260,7 +261,7 @@ fn run(app: &Shared) -> Result<(), String> {
             .into_iter()
             .flatten()
             .collect::<Vec<_>>()
-            .join("\nnanorust: ")),
+            .join("\nnanor: ")),
     }
 }
 

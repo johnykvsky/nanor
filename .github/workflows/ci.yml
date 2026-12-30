@@ -17,7 +17,7 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  # Linux only for now, like nanorust itself. Needs no system libraries.
+  # Linux only for now, like nanor itself. Needs no system libraries.
   check:
     name: Formatting, clippy and tests
     runs-on: ubuntu-latest

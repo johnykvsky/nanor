@@ -1,7 +1,7 @@
 # Installs for the current user by default. For everyone:
 #   make build && sudo make install PREFIX=/usr/local
 PREFIX ?= $(HOME)/.local
-BIN     = target/release/nanorust
+BIN     = target/release/nanor
 FILE   ?=
 
 .DEFAULT_GOAL := help
@@ -36,10 +36,10 @@ bench: build ## Compare with nano (needs nano and python3)
 install: ## Install the built app
 	@test -x $(BIN) || { echo "Run 'make build' first."; exit 1; }
 	install -d "$(DESTDIR)$(PREFIX)/bin"
-	install -m755 $(BIN) "$(DESTDIR)$(PREFIX)/bin/nanorust"
+	install -m755 $(BIN) "$(DESTDIR)$(PREFIX)/bin/nanor"
 
 uninstall: ## Remove the app (settings are kept)
-	rm -f "$(DESTDIR)$(PREFIX)/bin/nanorust"
+	rm -f "$(DESTDIR)$(PREFIX)/bin/nanor"
 
 clean: ## Delete build files (target/)
 	cargo clean

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Compares nanorust with nano in a simulated terminal. Prints a table.
+"""Compares nanor with nano in a simulated terminal. Prints a table.
 
-Usage: compare.py [path to nanorust]
+Usage: compare.py [path to nanor]
 Takes about a minute and needs about 300 MB in the temporary folder.
 """
 
@@ -65,10 +65,10 @@ class Editor:
 
 
 def main():
-    nanorust = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "target/release/nanorust")
+    nanor = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "target/release/nanor")
     # Line numbers and no wrapping for all. Colours cost nano time, and some
     # distributions leave them off.
-    folder = tempfile.mkdtemp(prefix="nanorust-bench-")
+    folder = tempfile.mkdtemp(prefix="nanor-bench-")
     os.environ.update(XDG_CONFIG_HOME=folder, HOME=folder, TERM="xterm-256color")
     os.environ.pop("NO_COLOR", None)
     plain, colored = (os.path.join(folder, n) for n in ("plain.rc", "colored.rc"))
@@ -77,7 +77,7 @@ def main():
     with open(colored, "w") as f:
         f.write('set linenumbers\ninclude "/usr/share/nano/*.nanorc"\n')
     editors = {
-        "nanorust": [nanorust],
+        "nanor": [nanor],
         "nano with colours": ["nano", "--rcfile=" + colored],
         "nano without": ["nano", "--rcfile=" + plain],
     }
@@ -125,11 +125,11 @@ def main():
                 editor.settle()
                 values.setdefault("memory", []).append(editor.memory())
                 values.setdefault("find", []).append(editor.send(b"\x06ZZZZ\r", b"KK") * 1000)
-                # Behind the word, which is still needed and selected in nanorust.
+                # Behind the word, which is still needed and selected in nanor.
                 editor.send(b"\x1b[F")
                 editor.send(b"x")
-                # nanorust draws only once, when the file is saved.
-                done = b"" if name == "nanorust" else b"Wrote"
+                # nanor draws only once, when the file is saved.
+                done = b"" if name == "nanor" else b"Wrote"
                 values.setdefault("save", []).append(editor.send(b"\x13", done) * 1000)
                 editor.kill()
         for name, values in series.items():

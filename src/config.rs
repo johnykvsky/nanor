@@ -1,4 +1,4 @@
-//! Settings from `~/.config/nanorust/config.toml`.
+//! Settings from `~/.config/nanor/config.toml`.
 
 use std::fs::{self, OpenOptions};
 use std::io::{ErrorKind, Write};
@@ -9,7 +9,7 @@ use serde::Deserialize;
 use crate::theme::{Colors, Theme, ThemeName};
 
 /// The file for the first start: all settings with their default values.
-const TEMPLATE: &str = r##"# Settings of nanorust. They are read when it starts.
+const TEMPLATE: &str = r##"# Settings of nanor. They are read when it starts.
 # A line that is missing means the default value.
 
 # Numbers in front of the lines. F4 switches them.
@@ -97,7 +97,7 @@ pub fn path() -> Option<PathBuf> {
         .map(PathBuf::from)
         .filter(|p| p.is_absolute())
         .or_else(|| std::env::home_dir().map(|h| h.join(".config")))
-        .map(|p| p.join("nanorust/config.toml"))
+        .map(|p| p.join("nanor/config.toml"))
 }
 
 /// Reads the settings, and creates the file when there is none. A broken file
@@ -150,7 +150,7 @@ mod tests {
     #[test]
     fn creates_a_file_that_loads_again() {
         let dir = tempfile::tempdir().unwrap();
-        let file = dir.path().join("nanorust/config.toml");
+        let file = dir.path().join("nanor/config.toml");
         assert_eq!(load(&file), (Config::default(), None));
         assert!(fs::read_to_string(&file).unwrap().contains("line_numbers"));
         assert_eq!(load(&file), (Config::default(), None));

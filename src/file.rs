@@ -60,7 +60,7 @@ pub fn open(path: &Path) -> Result<Opened, String> {
     }
     if !metadata.is_file() {
         // Opening a pipe could wait forever.
-        return Err("is not a regular file. For a pipe use: command | nanorust -".into());
+        return Err("is not a regular file. For a pipe use: command | nanor -".into());
     }
     let file = File::open(path).map_err(|e| e.to_string())?;
     // Taken first: a change while reading is then noticed when saving.
@@ -192,7 +192,7 @@ fn replace(target: &Path, old: Option<&Metadata>, data: &[u8]) -> Result<(), Fai
         may_overwrite: false,
     };
     // Short, so that it fits where a long name does.
-    let temp = folder_of(target).join(format!(".nanorust-{}.tmp", std::process::id()));
+    let temp = folder_of(target).join(format!(".nanor-{}.tmp", std::process::id()));
     let mut file = OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -269,7 +269,7 @@ fn rescue_name(path: &Path, number: u32) -> PathBuf {
 
 /// Unsaved text when the program has to end. Never replaces anything.
 pub fn rescue(path: Option<&Path>, data: &[u8]) -> io::Result<PathBuf> {
-    let unnamed = PathBuf::from(format!("nanorust.{}", std::process::id()));
+    let unnamed = PathBuf::from(format!("nanor.{}", std::process::id()));
     let path = path.unwrap_or(&unnamed);
     let name = path.file_name().map_or_else(OsString::new, Into::into);
     let mut result = Err(io::Error::other("no folder to write to"));

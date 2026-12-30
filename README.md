@@ -1,13 +1,13 @@
-# nanorust
+# nanor
 
 A simple text editor for the terminal, for quick changes to settings and notes.
 
-[![CI](https://github.com/johnykvsky/nanorust/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/johnykvsky/nanorust/actions/workflows/ci.yml)
+[![CI](https://github.com/johnykvsky/nanor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/johnykvsky/nanor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange)
 ![Platform: Linux](https://img.shields.io/badge/platform-Linux-lightgrey)
 
-![nanorust with a YAML file](nanorust.png)
+![nanor with a YAML file](nanor.png)
 
 ## Features
 
@@ -24,12 +24,12 @@ A simple text editor for the terminal, for quick changes to settings and notes.
 
 ## Download
 
-[Releases](https://github.com/johnykvsky/nanorust/releases) have a build for x86-64, made on Ubuntu
+[Releases](https://github.com/johnykvsky/nanor/releases) have a build for x86-64, made on Ubuntu
 24.04: it needs glibc 2.39 or newer. To install it for the current user, with `~/.local/bin` in your
 `PATH`:
 
 ```sh
-tar -xzf nanorust-*-linux-x86_64.tar.gz -C ~/.local --strip-components=1
+tar -xzf nanor-*-linux-x86_64.tar.gz -C ~/.local --strip-components=1
 ```
 
 ## Build and install
@@ -44,21 +44,21 @@ make install     # to ~/.local/bin
 ## Usage
 
 ```sh
-nanorust notes.txt
-nanorust +12:5 notes.txt     # line 12, character 5. Also: notes.txt:12:5
-command | nanorust -         # text from another program
+nanor notes.txt
+nanor +12:5 notes.txt     # line 12, character 5. Also: notes.txt:12:5
+command | nanor -         # text from another program
 ```
 
-As the editor of git and other programs: `export EDITOR=nanorust`.
+As the editor of git and other programs: `export EDITOR=nanor`.
 
 ## Companion app
 
-[midrust](https://github.com/johnykvsky/midrust) is a simple single-panel file manager for the
+[midfm](https://github.com/johnykvsky/midfm) is a simple single-panel file manager for the
 terminal, with the same colour themes and the same kind of settings file. Each works without the
-other. To edit files with nanorust on F4 there, set this in `~/.config/midrust/config.toml`:
+other. To edit files with nanor on F4 there, set this in `~/.config/midfm/config.toml`:
 
 ```toml
-editor = "nanorust"
+editor = "nanor"
 ```
 
 ## Keys
@@ -96,7 +96,7 @@ editor = "nanorust"
 
 ## Settings
 
-`~/.config/nanorust/config.toml` is created on the first start, with a comment for every setting.
+`~/.config/nanor/config.toml` is created on the first start, with a comment for every setting.
 It is read at every start.
 
 | Setting | Default | Meaning |
@@ -126,7 +126,7 @@ The names are `key`, `string`, `number`, `word` (such as `true`), `comment`, `se
 Compared with [GNU nano](https://nano-editor.org) 9.3 from the Manjaro packages. December 2026, AMD
 Ryzen 7 5800H, Manjaro Linux. Lower is better.
 
-| | nanorust | nano with colours | nano without |
+| | nanor | nano with colours | nano without |
 |---|---|---|---|
 | Startup until the text is visible | **2.1 ms** | 4.5 ms | 3.0 ms |
 | Memory, small file | 1.7 MB | 2.1 MB | **1.6 MB** |
@@ -154,7 +154,7 @@ Ryzen 7 5800H, Manjaro Linux. Lower is better.
 - Colours stop after 8,192 bytes of a line. Multi-line values without quotes in YAML have none.
 - Characters that depend on their neighbours, such as Arabic letters, look as the terminal draws them.
 - While a file is overwritten and not replaced (see above), a power cut can damage it.
-- `kill -9` and power cuts lose unsaved text. The first can leave a hidden `.nanorust-*.tmp` file.
+- `kill -9` and power cuts lose unsaved text. The first can leave a hidden `.nanor-*.tmp` file.
 - A program that watches one single file, such as a container with that file mounted, may not notice
   that it was replaced.
 - macOS was never built or tested.
